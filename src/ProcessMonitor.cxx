@@ -313,6 +313,10 @@ std::vector<Metric> ProcessMonitor::makeLastMeasurementAndGetMetrics()
     metrics.emplace_back(mVmRssSum / mMemoryMeasurementsCount, metricName(AVG_RESIDENT_SET_SIZE));
     metrics.emplace_back(mVmSizeSum / mMemoryMeasurementsCount, metricName(AVG_VIRTUAL_MEMORY_SIZE));
   }
+  if (mEnabledMeasurements.at(static_cast<short>(PmMeasurement::Smaps))) {
+    auto smapMetrics = getSmaps();
+    std::move(smapMetrics.begin(), smapMetrics.end(), std::back_inserter(metrics));
+  }
 #endif
   if (mEnabledMeasurements.at(static_cast<short>(PmMeasurement::Cpu))) {
     // forced: no later call would pick up a delta the rate guard discards here
