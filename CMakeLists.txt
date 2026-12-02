@@ -72,6 +72,7 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
 
 find_package(Boost 1.70 REQUIRED COMPONENTS unit_test_framework program_options)
+find_package(Threads REQUIRED)
 find_package(ApMon MODULE)
 find_package(CURL MODULE)
 find_package(InfoLogger CONFIG)
@@ -410,7 +411,7 @@ foreach (test ${TEST_SRCS})
   add_executable(${test_name} ${test})
   target_link_libraries(${test_name}
     PRIVATE
-      Monitoring Boost::unit_test_framework
+      Monitoring Boost::unit_test_framework Threads::Threads
   )
   add_test(NAME ${test_name} COMMAND ${test_name})
   set_tests_properties(${test_name} PROPERTIES TIMEOUT 60)
